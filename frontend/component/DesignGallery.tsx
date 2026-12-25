@@ -2,10 +2,19 @@
 "use client";
 
 import { useState } from "react";
-import { Check, LayoutGrid } from "lucide-react";
+import { useRouter } from "next/navigation";
+
+import {
+  Check,
+  LayoutGrid,
+  ArrowRight,
+} from "lucide-react";
+
 import VCard from "./VCard";
 import type { CardTemplate } from "./VCard";
 import type { UserDetails } from "./VCardForm";
+
+import { useSelectedCards } from "./SelectedCardsContext";
 
 const verticalTemplates: CardTemplate[] = [
   { id: 1, name: "Royal Blue", orientation: "vertical", background: "#172554", text: "#ffffff", accent: "#93c5fd", style: 1 },
@@ -40,30 +49,64 @@ interface DesignGalleryProps {
 export default function DesignGallery({
   details,
 }: DesignGalleryProps) {
+  const router = useRouter();
+
+  const { saveSelection } = useSelectedCards();
+
   const [filter, setFilter] = useState<
     "all" | "vertical" | "horizontal"
   >("all");
 
-  const [selectedCards, setSelectedCards] = useState<number[]>([]);
+  const [selectedCards, setSelectedCards] =
+    useState<number[]>([]);
 
+  // Select or deselect cards
   const toggleSelection = (id: number) => {
-    setSelectedCards((prev) =>
-      prev.includes(id)
-        ? prev.filter((cardId) => cardId !== id)
-        : [...prev, id]
+    setSelectedCards((previous) =>
+      previous.includes(id)
+        ? previous.filter((cardId) => cardId !== id)
+        : [...previous, id]
     );
   };
 
-  const renderCards = (templates: CardTemplate[]) => {
+  // Navigate to the selected-cards page
+  const handleViewSelectedCards = () => {
+    if (selectedCards.length === 0) return;
+
+    const allTemplates = [
+      ...verticalTemplates,
+      ...horizontalTemplates,
+    ];
+
+    const chosenCards = allTemplates.filter(
+      (template) =>
+        selectedCards.includes(template.id)
+    );
+
+    saveSelection(details, chosenCards);
+
+    router.push("/selected-cards");
+  };
+
+  // Render a list of cards
+  const renderCards = (
+    templates: CardTemplate[]
+  ) => {
     return templates.map((template) => {
-      const isSelected = selectedCards.includes(template.id);
+      const isSelected =
+        selectedCards.includes(template.id);
 
       return (
         <div
           key={template.id}
-          className={`template-item ${isSelected ? "selected" : ""}`}
+          className={`template-item ${
+            isSelected ? "selected" : ""
+          }`}
         >
-          <VCard details={details} template={template} />
+          <VCard
+            details={details}
+            template={template}
+          />
 
           <div className="template-bottom">
             <div>
@@ -74,8 +117,12 @@ export default function DesignGallery({
             <button
               type="button"
               aria-pressed={isSelected}
-              className={`select-card-button ${isSelected ? "active" : ""}`}
-              onClick={() => toggleSelection(template.id)}
+              className={`select-card-button ${
+                isSelected ? "active" : ""
+              }`}
+              onClick={() =>
+                toggleSelection(template.id)
+              }
             >
               {isSelected ? (
                 <>
@@ -96,12 +143,19 @@ export default function DesignGallery({
     <section className="design-gallery" id="designs">
       <div className="gallery-heading">
         <LayoutGrid size={32} />
-        <h2>Choose Your Card Design</h2>
-        <p>Explore 20 personalized designs created for you.</p>
+
+        <h2>Choose Your Card Designs</h2>
+
+        <p>
+          Explore 20 personalized designs created for you.
+        </p>
       </div>
 
+      {/* Gallery Filters */}
       <div className="gallery-filters">
         <button
+          type="button"
+          aria-pressed={filter === "all"}
           className={filter === "all" ? "active" : ""}
           onClick={() => setFilter("all")}
         >
@@ -109,41 +163,102 @@ export default function DesignGallery({
         </button>
 
         <button
-          className={filter === "vertical" ? "active" : ""}
+          type="button"
+          aria-pressed={filter === "vertical"}
+          className={
+            filter === "vertical" ? "active" : ""
+          }
           onClick={() => setFilter("vertical")}
         >
           Vertical (10)
         </button>
 
         <button
-          className={filter === "horizontal" ? "active" : ""}
+          type="button"
+          aria-pressed={filter === "horizontal"}
+          className={
+            filter === "horizontal" ? "active" : ""
+          }
           onClick={() => setFilter("horizontal")}
         >
           Horizontal (10)
         </button>
       </div>
 
-      <p className="selection-count" aria-live="polite">
+      <p
+        className="selection-count"
+        aria-live="polite"
+      >
         {selectedCards.length} of 20 designs selected
       </p>
 
-      {(filter === "all" || filter === "vertical") && (
+      {/* Vertical Designs */}
+      {(filter === "all" ||
+        filter === "vertical") && (
         <div className="gallery-section">
           <h2>Vertical Designs</h2>
+
           <div className="vertical-grid">
             {renderCards(verticalTemplates)}
           </div>
         </div>
       )}
 
-      {(filter === "all" || filter === "horizontal") && (
+      {/* Horizontal Designs */}
+      {(filter === "all" ||
+        filter === "horizontal") && (
         <div className="gallery-section">
           <h2>Horizontal Designs</h2>
+
           <div className="horizontal-grid">
             {renderCards(horizontalTemplates)}
           </div>
         </div>
       )}
+
+      {/* Selection Summary */}
+      <div
+        className="sticky bottom-3 z-40 flex flex-col
+        items-center justify-between gap-4 rounded-2xl
+        border border-slate-200 bg-white p-5 shadow-xl
+        sm:flex-row"
+      >
+        <div>
+          <h3 className="text-lg font-bold text-slate-900">
+            {selectedCards.length} Cards Selected
+          </h3>
+
+          <p className="mt-1 text-sm text-slate-500">
+            Select your favorite designs to continue.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {selectedCards.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSelectedCards([])}
+              className="rounded-lg border border-slate-300
+              px-4 py-3 text-sm font-semibold text-slate-600"
+            >
+              Clear All
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={handleViewSelectedCards}
+            disabled={selectedCards.length === 0}
+            className="flex items-center justify-center gap-2
+            rounded-xl bg-indigo-600 px-6 py-3 font-semibold
+            text-white hover:bg-indigo-700
+            disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            View Selected Cards
+            <ArrowRight size={18} />
+          </button>
+        </div>
+      </div>
     </section>
   );
 }

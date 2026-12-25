@@ -2,9 +2,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import {
+  SelectedCardsProvider,
+} from "../component/SelectedCardsContext";
+
 export const metadata: Metadata = {
   title: "VCard Studio | Create Your V-Card",
-  description: "Create personalized cards with 20 unique designs.",
+  description:
+    "Create personalized digital identity cards with 20 unique designs.",
 };
 
 export default function RootLayout({
@@ -14,7 +19,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SelectedCardsProvider>
+          {children}
+        </SelectedCardsProvider>
+      </body>
     </html>
   );
 }
