@@ -1,3 +1,31 @@
+<<<<<<< HEAD
+
+import type { Metadata } from "next";
+import "./globals.css";
+
+import {
+  SelectedCardsProvider,
+} from "../component/SelectedCardsContext";
+
+export const metadata: Metadata = {
+  title: "VCard Studio | Create Your V-Card",
+  description:
+    "Create personalized digital identity cards with 20 unique designs.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>
+        <SelectedCardsProvider>
+          {children}
+        </SelectedCardsProvider>
+      </body>
+=======
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -24,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
+>>>>>>> origin/dev
     </html>
   );
 }
