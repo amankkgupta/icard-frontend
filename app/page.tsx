@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
 import {
   Palette,
   QrCode,
@@ -12,6 +14,7 @@ import {
 
 import Navbar from "../component/Navbar";
 import Hero from "../component/Hero";
+import { sessionCookie } from "./signin/session";
 import "./landing.css";
 
 const features = [
@@ -74,10 +77,18 @@ const steps = [
   },
 ];
 
+async function LandingNavbar() {
+  const signedIn = Boolean((await cookies()).get(sessionCookie)?.value);
+
+  return <Navbar signedIn={signedIn} />;
+}
+
 export default function Home() {
   return (
     <div className="landing-page">
-      <Navbar />
+      <Suspense fallback={<Navbar signedIn={false} />}>
+        <LandingNavbar />
+      </Suspense>
 
       <main>
         <Hero />
