@@ -14,7 +14,10 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With the backend on port 3000, run the frontend on port 3001 with
+`npm run dev -- --port 3001` and open [http://localhost:3001](http://localhost:3001).
+Sign-in uses `http://localhost:3000/api/v1/auth/signin` by default. Set
+`SIGNIN_API_URL` in `.env.local` if your backend uses a different URL.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

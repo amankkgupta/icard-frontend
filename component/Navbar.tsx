@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import ProfileMenu from "./ProfileMenu";
 import {
   ContactRound,
   Menu,
@@ -10,7 +11,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-export default function Navbar() {
+export default function Navbar({ signedIn }: { signedIn: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navigationLinks = [
@@ -49,34 +50,27 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop CTA */}
+        <div className="landing-nav-actions">
+          <button
+            type="button"
+            className="landing-mobile-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? "landing-mobile-menu" : undefined}
+          >
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
 
-        <Link
-          href="/create"
-          className="landing-nav-button"
-        >
-          Get Started
-          <ArrowRight size={17} />
-        </Link>
-
-        {/* Mobile Menu Button */}
-
-        <button
-          type="button"
-          className="landing-mobile-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={
-            menuOpen ? "Close menu" : "Open menu"
-          }
-          aria-expanded={menuOpen}
-          aria-controls="landing-mobile-menu"
-        >
-          {menuOpen ? (
-            <X size={26} />
+          {signedIn ? (
+            <ProfileMenu />
           ) : (
-            <Menu size={26} />
+            <Link href="/signin" className="landing-nav-button">
+              Get Started
+              <ArrowRight size={17} />
+            </Link>
           )}
-        </button>
+        </div>
       </div>
 
       {/* Mobile Navigation */}
@@ -97,14 +91,16 @@ export default function Navbar() {
             </a>
           ))}
 
-          <Link
-            href="/create"
-            className="landing-mobile-cta"
-            onClick={() => setMenuOpen(false)}
-          >
-            Get Started
-            <ArrowRight size={17} />
-          </Link>
+          {!signedIn && (
+            <Link
+              href="/signin"
+              className="landing-mobile-cta"
+              onClick={() => setMenuOpen(false)}
+            >
+              Get Started
+              <ArrowRight size={17} />
+            </Link>
+          )}
         </nav>
       )}
     </header>
