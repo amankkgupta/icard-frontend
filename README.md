@@ -16,8 +16,8 @@ bun dev
 
 With the backend on port 3000, run the frontend on port 3001 with
 `npm run dev -- --port 3001` and open [http://localhost:3001](http://localhost:3001).
-Sign-in uses `http://localhost:3000/api/v1/auth/signin` by default. Set
-`SIGNIN_API_URL` in `.env.local` if your backend uses a different URL.
+Copy `.env.example` to `.env` when setting up a new checkout. Set
+`BACKEND_BASE_URL` there to the backend's base URL, such as `http://localhost:3000`.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

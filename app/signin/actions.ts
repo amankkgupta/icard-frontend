@@ -12,11 +12,12 @@ export async function signIn(_previousError: string | null, formData: FormData) 
     return "Enter your email and password.";
   }
 
-  const endpoint =
-    process.env.SIGNIN_API_URL ?? "http://localhost:3000/api/v1/auth/signin";
   const serviceError = "Sign-in is temporarily unavailable. Try again in a moment.";
+  const backendBaseUrl = process.env.BACKEND_BASE_URL;
+  if (!backendBaseUrl) return serviceError;
 
   try {
+    const endpoint = new URL("/api/v1/auth/signin", backendBaseUrl);
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
