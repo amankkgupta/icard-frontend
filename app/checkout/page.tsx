@@ -9,8 +9,9 @@ import {
   CreditCard,
   UserRound,
   Mail,
-  Info,
 } from "lucide-react";
+
+import PayButton from "./PayButton";
 
 import {
   useSelectedCards,
@@ -296,42 +297,7 @@ export default function CheckoutPage() {
 
             </div>
 
-            {/* Payment Integration Status */}
-
-            <div className="mt-7 flex items-start
-            gap-3 rounded-xl border border-indigo-200
-            bg-indigo-50 p-4">
-
-              <Info
-                size={21}
-                className="shrink-0 text-indigo-600"
-              />
-
-              <div>
-                <h3 className="text-sm font-semibold
-                text-indigo-900">
-                  Online Payment Coming Soon
-                </h3>
-
-                <p className="mt-2 text-xs leading-6
-                text-indigo-700">
-                  Payment integration is not yet available.
-                  No payment will be collected at this stage.
-                </p>
-              </div>
-
-            </div>
-
-            <Link
-              href="/selected-cards"
-              className="mt-5 flex w-full items-center
-              justify-center gap-2 rounded-xl
-              bg-indigo-600 px-5 py-4 font-semibold
-              text-white hover:bg-indigo-700"
-            >
-              <ArrowLeft size={18} />
-              Return to Cart
-            </Link>
+            <PayButton key={selection.cards.map(({ id }) => id).join(",")} cardCount={totalCards} />
 
           </section>
 
