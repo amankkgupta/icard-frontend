@@ -22,7 +22,8 @@
 }
 
 .landing-page a:focus-visible,
-.landing-page button:focus-visible {
+.landing-page button:focus-visible,
+.landing-page summary:focus-visible {
   outline: 3px solid #818cf8;
   outline-offset: 4px;
 }
@@ -90,6 +91,84 @@
 
 .landing-nav-links a:hover {
   color: #4f46e5;
+}
+
+.landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-profile-menu {
+  position: relative;
+}
+
+.landing-profile {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #4f46e5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.landing-profile::-webkit-details-marker {
+  display: none;
+}
+
+.landing-profile:hover,
+.landing-profile-menu[open] > .landing-profile {
+  background: #e0e7ff;
+}
+
+.landing-profile-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 184px;
+  padding: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 10px 30px #0f172a1a;
+}
+
+.landing-profile-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.landing-profile-item:hover,
+.landing-profile-item:focus-visible {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.landing-logout-form {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.landing-logout-form button {
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.landing-logout-form button:hover,
+.landing-logout-form button:focus-visible {
+  background: #fef2f2;
 }
 
 .landing-nav-button,

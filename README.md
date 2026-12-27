@@ -14,7 +14,21 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With the backend on port 3000, run the frontend on port 3001 with
+`npm run dev -- --port 3001` and open [http://localhost:3001](http://localhost:3001).
+Copy `.env.example` to `.env` when setting up a new checkout. Set
+`BACKEND_BASE_URL` there to the backend's base URL, such as `http://localhost:3000`.
+
+## PhonePe checkout
+
+Set `CHECKOUT_RETURN_URL` in the backend environment to the frontend's
+`/checkout/result` page, such as `http://localhost:3001/checkout/result` for local
+sandbox testing. The backend appends `paymentId` to this URL. The result page
+checks the authenticated payment status every five seconds while payment is pending.
+
+Checkout sends the cart total in rupees. The backend must create the order at
+that total before the frontend can redirect to PhonePe. A fixed backend
+`ICARD_AMOUNT` supports only carts with a matching total.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

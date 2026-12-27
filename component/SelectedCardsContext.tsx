@@ -22,6 +22,7 @@ interface SelectedCardsContextType {
     details: UserDetails,
     cards: CardTemplate[]
   ) => void;
+  clearSelection: () => void;
 }
 
 const SelectedCardsContext =
@@ -50,6 +51,7 @@ export function SelectedCardsProvider({
       value={{
         selection,
         saveSelection,
+        clearSelection: () => setSelection(null),
       }}
     >
       {children}
